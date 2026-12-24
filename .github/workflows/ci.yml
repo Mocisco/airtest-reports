@@ -1,0 +1,32 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate JSON configuration files
+        run: |
+          python - <<'EOF'
+          import json, pathlib, sys
+          bad = []
+          for path in sorted(pathlib.Path("data").glob("*.json")):
+              try:
+                  json.loads(path.read_text(encoding="utf-8"))
+                  print("OK", path)
+              except Exception as exc:
+                  bad.append((path, exc))
+                  print("BAD", path, exc)
+          sys.exit(1 if bad else 0)
+          EOF
+      - name: Check required project files
+        run: |
+          for f in README.md LICENSE requirements.txt app.py airtest_service.py; do
+            test -f "$f" && echo "OK $f" || { echo "MISSING $f"; exit 1; }
+          done
