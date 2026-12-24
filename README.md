@@ -1,6 +1,12 @@
 # Airtest 游戏画质自动化测试平台
 
+[![CI](https://github.com/Mocisco/airtest-reports/actions/workflows/ci.yml/badge.svg)](https://github.com/Mocisco/airtest-reports/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)](https://www.python.org/)
+
 基于 Airtest 的游戏画质截图自动化测试框架，支持多设备并行执行、Web 可视化管理和截图对比报告。
+
+> **English summary:** An Airtest-based automation platform for mobile game graphics QA. It drives multiple Android devices in parallel, switches graphics quality presets (ultra / balanced / power-saving), captures screenshots, flags defective frames (black screen, color cast, noise), and serves side-by-side comparison reports from a Flask + SocketIO web console. It also integrates cloud device pools and a UI semantic-labeling workflow that feeds back into the execution layer.
 
 ## 功能特性
 
